@@ -20,7 +20,7 @@ const SeatGrid = ({
   toggleSeatHandler,
   bookedSeats = [],
 }: SeatGridProps) => {
-  const { selectedSeats }: any = useCinemaContext(); // Ensure these are provided by the context
+  const { selectedSeats } = useCinemaContext(); // Ensure these are provided by the context
   const isSeatBooked = useCallback(
     (seatId: string) => {
       return bookedSeats.includes(seatId);
@@ -58,8 +58,9 @@ const SeatGrid = ({
           id={getId(rowIndex, colIndex)}
           className={getCSS(rowIndex, colIndex)}
           onClick={() => {
-            !isSeatBooked(getId(rowIndex, colIndex)) &&
+            if (!isSeatBooked(getId(rowIndex, colIndex))) {
               toggleSeatHandler(getId(rowIndex, colIndex));
+            }
           }}
         >
           {colIndex + 1}

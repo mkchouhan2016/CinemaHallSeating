@@ -12,7 +12,7 @@ interface ScreenProps {
 
 const Screen = ({ layout, seatTypes, bookedSeats = [] }: ScreenProps) => {
   const { rows, columns } = layout;
-  const { toggleSeat, selectedSeats }: any = useCinemaContext(); // Ensure these are provided by the context
+  const { toggleSeat } = useCinemaContext() ;; // Ensure these are provided by the context
   const toggleSeatHandler = (seatId: string) => {
     toggleSeat(seatId);
   };

@@ -2,7 +2,7 @@ import React from "react";
 interface LegendLabelCardProps {
   color?: string;
   children?: React.ReactNode;
-  title?: any;
+  title?: string;
 }
 const LegendLabelCard: React.FC<LegendLabelCardProps> = ({
   color = "bg-blue-100",

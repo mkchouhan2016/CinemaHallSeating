@@ -36,7 +36,7 @@ const CinemaHallMain = ({
   bookedSeats = ["seat-C-6", "seat-E-6", "seat-G-6", "seat-A-5"],
   currency = "INR",
 }: CinemaHallMainProps) => {
-  const { selectedSeats, setSummary }: any = useCinemaContext(); // Ensure these are provided by the context
+  const { selectedSeats } = useCinemaContext() ; // Ensure these are provided by the context
   const subHandler = () => {
     const { summary, total } = getSummary(selectedSeats, seatTypes);
     console.log(" summary, total ", summary, total);
@@ -50,10 +50,7 @@ const CinemaHallMain = ({
         bookedSeats={bookedSeats}
       ></Screen>
       <Legends seatTypes={seatTypes} currency={currency}></Legends>
-      <Summary
-        seatTypes={seatTypes}
-        selectedSeats={selectedSeats}
-      ></Summary>
+      <Summary seatTypes={seatTypes} selectedSeats={selectedSeats}></Summary>
       <SubmitButton
         selectedSeats={selectedSeats}
         subHandler={subHandler}
